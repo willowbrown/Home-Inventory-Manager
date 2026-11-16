@@ -1,0 +1,21 @@
+# Things git should NOT keep track of (they're rebuilt automatically or are personal settings).
+
+# Visual Studio's own cache and settings
+.vs/
+*.suo
+*.user
+
+# Build output (recreated every time you build)
+bin/
+obj/
+
+# Old NuGet packages from the .NET Framework version - .NET 10 downloads packages automatically
+packages/
+
+# Published copies and installers (made from the code, so no need to store them)
+publish/
+*.zip
+
+# Windows clutter
+Thumbs.db
+Desktop.ini
