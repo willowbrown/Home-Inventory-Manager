@@ -4,6 +4,8 @@ A Windows app for keeping track of the things in your home. Record your residenc
 
 Having a list like this makes insurance claims, moves and estate planning much easier.
 
+**[⬇ Download the latest version](https://github.com/willowbrown/Home-Inventory-Manager/releases/latest/download/Home-Inventory-Manager-win-x64.zip)** (Windows 10/11, 64-bit)
+
 ## Features
 
 - Residences with address, size, mortgage, insurance and notes
@@ -26,7 +28,7 @@ This folder is separate from the app, so updating or reinstalling the app never 
 
 ## Running the app
 
-The app is a single `Home Inventory Manager.exe` and needs no installer. You don't need to install .NET.
+Download [Home-Inventory-Manager-win-x64.zip](https://github.com/willowbrown/Home-Inventory-Manager/releases/latest/download/Home-Inventory-Manager-win-x64.zip) from the [latest release](https://github.com/willowbrown/Home-Inventory-Manager/releases/latest) and unzip it anywhere you like. The app is a single `Home Inventory Manager.exe` and needs no installer. You don't need to install .NET.
 
 **Keep `Home Inventory Manager.exe` and `SQLite.Interop.dll` in the same folder.** The app needs that DLL to open its database.
 
