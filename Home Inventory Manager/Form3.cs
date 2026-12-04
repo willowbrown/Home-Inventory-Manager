@@ -95,7 +95,7 @@ namespace Home_Inventory_Manager
                                      MessageBoxIcon.Warning);
             if (result == DialogResult.Yes)
             {
-                if (dataGridView1.SelectedRows.ToString() != "")
+                if (dataGridView1.SelectedRows.Count > 0)
                 {                   
                     DataGridViewRow selectedRow = dataGridView1.SelectedRows[0];
                     id = selectedRow.Cells[0].Value.ToString();

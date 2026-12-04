@@ -6,11 +6,11 @@ using System.Runtime.InteropServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 [assembly: AssemblyTitle("Home Inventory Manager")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyDescription("Keep track of the things in your home: rooms, items, photos, warranties and repairs.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
+[assembly: AssemblyCompany("Wil Brown Software")]
 [assembly: AssemblyProduct("Home Inventory Manager")]
-[assembly: AssemblyCopyright("Copyright ©  2025")]
+[assembly: AssemblyCopyright("Copyright © 2025-2026 Wil Brown Software")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
