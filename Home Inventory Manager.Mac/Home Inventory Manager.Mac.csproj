@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The Mac version of Home Inventory Manager (Avalonia). It also runs on Windows, which is how it is tested,
+    but it is only shipped for macOS (Apple Silicon and Intel). build-mac.ps1 wraps it into an .app.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Home_Inventory_Manager</RootNamespace>
+    <AssemblyName>HomeInventoryManager</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <ApplicationIcon>..\Home Inventory Manager\HomeInventoryIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.13" />
+    <!-- SQLite for .NET that runs on Apple Silicon and Intel Macs. Same database files as the Windows app. -->
+    <PackageReference Include="System.Data.SQLite" Version="2.0.4" />
+    <!-- The SQLite engine itself (libe_sqlite3.dylib on Mac), which System.Data.SQLite 2 loads. -->
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
+  </ItemGroup>
+
+  <!-- The data code is shared with the Windows app, so both read and write the same database. -->
+  <ItemGroup>
+    <Compile Include="..\Home Inventory Manager\Database.cs" LinkBase="Shared" />
+    <Compile Include="..\Home Inventory Manager\Residences.cs" LinkBase="Shared" />
+    <Compile Include="..\Home Inventory Manager\InventoryItem.cs" LinkBase="Shared" />
+    <Compile Include="..\Home Inventory Manager\RepairRecord.cs" LinkBase="Shared" />
+    <Compile Include="..\Home Inventory Manager\ItemFiles.cs" LinkBase="Shared" />
+    <Compile Include="..\Home Inventory Manager\DatabaseBackup.cs" LinkBase="Shared" />
+    <Compile Include="..\Home Inventory Manager\InventoryReport.cs" LinkBase="Shared" />
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+</Project>

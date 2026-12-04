@@ -54,8 +54,30 @@ namespace Home_Inventory_Manager
         /// <summary>Reads a picture file, shrinks it, and saves it for the item. Returns the new photo ID.</summary>
         public static long Add(long itemId, string filePath)
         {
-            byte[] jpeg = PrepareForSaving(filePath);
+            return AddJpeg(itemId, PrepareForSaving(filePath));
+        }
 
+        /// <summary>A small JPEG copy of a photo (at most maxSide pixels), or null. Used by the report.</summary>
+        public static byte[]? Thumbnail(long photoId, int maxSide)
+        {
+            using var photo = Load(photoId);
+            if (photo == null) return null;
+
+            double scale = Math.Min(1.0, (double)maxSide / Math.Max(photo.Width, photo.Height));
+            int w = Math.Max(1, (int)(photo.Width * scale)), h = Math.Max(1, (int)(photo.Height * scale));
+            using var thumb = new Bitmap(w, h);
+            using (var g = Graphics.FromImage(thumb))
+            {
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                g.DrawImage(photo, 0, 0, w, h);
+            }
+            using var ms = new MemoryStream();
+            thumb.Save(ms, ImageFormat.Jpeg);
+            return ms.ToArray();
+        }
+
+        private static long AddJpeg(long itemId, byte[] jpeg)
+        {
             using var conn = Database.Open();
             using var cmd = new SQLiteCommand(
                 "INSERT INTO InventoryImages (ImageID, Image) VALUES (@item, @img); SELECT last_insert_rowid();", conn);

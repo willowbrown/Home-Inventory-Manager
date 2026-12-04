@@ -1,5 +1,4 @@
 using System.Data.SQLite;
-using System.Drawing.Imaging;
 using System.Globalization;
 using System.Net;
 using System.Text;
@@ -114,7 +113,7 @@ namespace Home_Inventory_Manager
                   .Append("<td></td></tr></tfoot></table>");
             }
 
-            sb.Append("<p class=\"note\">Made with Home Inventory Manager. To print or make a PDF, use your browser's Print command (Ctrl+P).</p>")
+            sb.Append("<p class=\"note\">Made with Home Inventory Manager. To print or make a PDF, use your browser's Print command (Ctrl+P, or Cmd+P on a Mac).</p>")
               .Append("</body></html>");
             return sb.ToString();
         }
@@ -177,20 +176,8 @@ namespace Home_Inventory_Manager
         {
             var ids = ItemPhotos.GetPhotoIds(itemId);
             if (ids.Count == 0) return null;
-            using var photo = ItemPhotos.Load(ids[0]);
-            if (photo == null) return null;
-
-            double scale = Math.Min(1.0, (double)(ThumbSize * 2) / Math.Max(photo.Width, photo.Height));  // 2x for sharp printing
-            int w = Math.Max(1, (int)(photo.Width * scale)), h = Math.Max(1, (int)(photo.Height * scale));
-            using var thumb = new Bitmap(w, h);
-            using (var g = Graphics.FromImage(thumb))
-            {
-                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-                g.DrawImage(photo, 0, 0, w, h);
-            }
-            using var ms = new MemoryStream();
-            thumb.Save(ms, ImageFormat.Jpeg);
-            return "data:image/jpeg;base64," + Convert.ToBase64String(ms.ToArray());
+            byte[]? jpeg = ItemPhotos.Thumbnail(ids[0], ThumbSize * 2);   // 2x for sharp printing
+            return jpeg == null ? null : "data:image/jpeg;base64," + Convert.ToBase64String(jpeg);
         }
 
         private static string Text(object v) => v == DBNull.Value ? "" : v.ToString() ?? "";
